@@ -87,7 +87,7 @@ class SiteStructureTests(unittest.TestCase):
             source = (ROOT / f"pages/{page}/index.html").read_text(encoding="utf-8")
             self.assertIn('href="#main-content"', source)
             self.assertIn('id="main-content"', source)
-            self.assertEqual(source.count("<h1 "), 1, page)
+            self.assertEqual(source.count("<h1"), 1, page)
         base_css = (ROOT / "styles/shared/base.css").read_text(encoding="utf-8")
         self.assertIn("site-header, site-footer", base_css)
         self.assertIn("display: block", base_css)
