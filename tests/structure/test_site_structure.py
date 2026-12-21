@@ -37,6 +37,25 @@ class SiteStructureTests(unittest.TestCase):
         self.assertIn('label: "Conteúdos"', source)
         self.assertIn('id: "layouts"', source)
 
+    def test_unrequested_home_and_content_sections_are_absent(self) -> None:
+        home = (ROOT / "pages/home/index.html").read_text(encoding="utf-8")
+        content = (ROOT / "pages/content/index.html").read_text(encoding="utf-8")
+
+        self.assertNotIn('class="home-pillars"', home)
+        self.assertNotIn("Do planejamento à experiência final", home)
+        self.assertNotIn("Organização com propósito", home)
+        self.assertNotIn("Visual que orienta", home)
+        self.assertNotIn("Experiência verificável", home)
+        self.assertIn('class="home-featured"', home)
+        self.assertIn("Layouts e Estilização", home)
+
+        self.assertNotIn('class="content-roadmap"', content)
+        self.assertNotIn("Próximos temas", content)
+        self.assertNotIn("Uma biblioteca em evolução", content)
+        self.assertNotIn("Em planejamento", content)
+        self.assertIn('class="content-library"', content)
+        self.assertIn("Layouts e Estilização", content)
+
     def test_css_reference_extraction_handles_import_and_url(self) -> None:
         css = '''
         @import url("./shared/tokens.css");

@@ -7,7 +7,7 @@ A navegação deve refletir páginas reais, não simular páginas por âncoras o
 ## 2. Páginas públicas atuais
 
 - `pages/home/index.html`: apresentação do projeto e acesso aos conteúdos.
-- `pages/content/index.html`: índice da biblioteca, com conteúdos disponíveis e temas em planejamento claramente diferenciados.
+- `pages/content/index.html`: índice da biblioteca, com os conteúdos efetivamente publicados.
 - `pages/layouts/index.html`: primeiro guia editorial, sobre organização de layouts e estilização.
 - `pages/about/index.html`: significado, propósito e desenvolvimento do projeto.
 
@@ -39,6 +39,8 @@ Cada especificação ou guia deve indicar status, escopo, conceitos, critérios 
 - recomendado;
 - em planejamento;
 - não verificado.
+
+O índice da biblioteca deve priorizar os conteúdos que já foram publicados. Não acrescentar listas de temas futuros, áreas de roadmap ou blocos editoriais adicionais sem solicitação explícita. Não ampliar uma página com seções promocionais ou de apresentação que não façam parte do escopo pedido.
 
 Evitar promessas vagas como “totalmente acessível”, “seguro” ou “otimizado” sem critérios e evidências. Exemplos de código são ilustrativos, salvo quando explicitamente documentados como testados.
 
