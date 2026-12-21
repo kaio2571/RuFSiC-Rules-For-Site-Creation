@@ -13,16 +13,24 @@
 <body>
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <site-header current="content"></site-header>
+
   <main id="main-content" class="page page--guide" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Trilha de navegação">
-      <a href="../content/">Conteúdos</a><span aria-hidden="true">/</span><span aria-current="page">Layouts e Estilização</span>
+      <a href="../content/">Conteúdos</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Layouts e Estilização</span>
     </nav>
 
     <header class="guide-header">
-      <div class="guide-header__meta"><span class="eyebrow">Guia 01 · Fundamentos visuais</span><span class="status-label"><span class="status-dot" aria-hidden="true"></span> Conteúdo inicial</span></div>
+      <span class="eyebrow">Guia 01 · Fundamentos visuais</span>
       <h1>Layouts e <span>Estilização.</span></h1>
-      <p class="intro">Organize o espaço, estabeleça uma hierarquia e use o estilo para tornar a experiência clara. Um bom layout não é apenas uma composição bonita: ele ajuda cada pessoa a entender onde está e o que pode fazer.</p>
-      <div class="guide-facts"><span>Fundamentos</span><span>Composição visual</span><span>Responsividade</span><span>Critérios práticos</span></div>
+      <p class="intro">Organize o espaço, estabeleça uma hierarquia e use o estilo para tornar a experiência clara. Um bom layout ajuda cada pessoa a entender onde está e o que pode fazer.</p>
+      <div class="guide-facts" aria-label="Temas deste guia">
+        <span>Fundamentos</span>
+        <span>Composição visual</span>
+        <span>Responsividade</span>
+        <span>Critérios práticos</span>
+      </div>
     </header>
 
     <div class="guide-layout">
@@ -31,8 +39,11 @@
           <span class="guide-section__number">01</span>
           <h2 id="principio-title">Comece pelo conteúdo, não pelos efeitos.</h2>
           <p>O layout é a organização espacial dos elementos de uma página. A estilização define como esses elementos serão percebidos: cores, tipografia, dimensões, bordas, superfícies e estados visuais.</p>
-          <p>Essas duas partes trabalham juntas, mas não são a mesma coisa. Primeiro é necessário compreender o conteúdo e sua prioridade; depois, escolher uma composição que deixe essa hierarquia evidente. Sombras, gradientes e animações não corrigem uma estrutura confusa.</p>
-          <div class="guide-callout"><strong>Princípio central</strong><p>O visual deve esclarecer a estrutura e apoiar a tarefa da pessoa. A decoração nunca deve competir com a informação principal.</p></div>
+          <p>Essas duas partes trabalham juntas, mas não são a mesma coisa. Primeiro, compreenda o conteúdo e sua prioridade. Depois, escolha uma composição que torne essa hierarquia evidente. Sombras, gradientes e animações não corrigem uma estrutura confusa.</p>
+          <div class="guide-callout">
+            <strong>Princípio central</strong>
+            <p>O visual deve esclarecer a estrutura e apoiar a tarefa da pessoa. A decoração nunca deve competir com a informação principal.</p>
+          </div>
         </section>
 
         <section id="hierarquia" class="guide-section" aria-labelledby="hierarquia-title">
@@ -46,27 +57,29 @@
             <li><strong>Contraste:</strong> diferencie níveis de informação sem depender apenas da cor.</li>
             <li><strong>Ritmo:</strong> mantenha padrões previsíveis de espaçamento entre seções e componentes.</li>
           </ul>
-          <p>Uma hierarquia eficiente permite que a página seja compreendida rapidamente, inclusive por quem apenas percorre os títulos e os destaques.</p>
+          <p>Uma hierarquia eficiente permite compreender a página rapidamente, inclusive ao percorrer apenas os títulos e os destaques.</p>
         </section>
 
         <section id="composicao" class="guide-section" aria-labelledby="composicao-title">
           <span class="guide-section__number">03</span>
           <h2 id="composicao-title">Escolha uma composição adequada.</h2>
           <p>O layout deve nascer da quantidade e do tipo de conteúdo. Não escolha uma grade apenas porque ela parece moderna; escolha a estrutura que facilita a leitura e a comparação.</p>
-          <div class="layout-patterns">
-            <div class="layout-pattern"><div class="layout-pattern__preview layout-pattern__preview--single" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>Coluna única</h3><p>Boa para artigos, textos longos e leitura sequencial.</p></div></div>
-            <div class="layout-pattern"><div class="layout-pattern__preview layout-pattern__preview--split" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>Divisão em colunas</h3><p>Útil quando dois grupos de informação precisam ser vistos em conjunto.</p></div></div>
-            <div class="layout-pattern"><div class="layout-pattern__preview layout-pattern__preview--grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h3>Grade de cards</h3><p>Ajuda a apresentar itens equivalentes, categorias ou caminhos de navegação.</p></div></div>
-          </div>
-          <p>Uma página pode combinar padrões diferentes. O importante é que a transição entre eles tenha uma razão e permaneça previsível.</p>
+          <p>Experimente as três formas de exibição abaixo. A prévia usa os mesmos elementos; apenas a regra de layout muda. Reduza a largura da área para observar como as caixas se reorganizam.</p>
+
+          <layout-playground></layout-playground>
+
+          <p>Grid controla linhas e colunas. Flex distribui os itens em um eixo principal e pode quebrar linhas. Inline-flex mantém a organização flexível dos itens, mas faz o próprio contêiner participar do fluxo como um elemento inline.</p>
+          <p>Uma página pode combinar diferentes padrões. O importante é escolher cada um de acordo com a relação entre os elementos e o espaço disponível.</p>
         </section>
 
         <section id="espacamento" class="guide-section" aria-labelledby="espacamento-title">
           <span class="guide-section__number">04</span>
           <h2 id="espacamento-title">Defina um sistema de espaçamento.</h2>
           <p>Espaçamento consistente cria ritmo, separa grupos e reduz a sensação de desorganização. Em vez de escolher valores isolados para cada elemento, estabeleça uma escala pequena e reutilizável.</p>
-          <p>Use margens maiores para separar seções, espaços intermediários entre grupos relacionados e espaços menores dentro de componentes. O objetivo não é aplicar uma sequência matemática rígida, mas evitar diferenças arbitrárias.</p>
-          <pre><code>:root {
+          <p>Use margens maiores para separar seções, espaços intermediários entre grupos relacionados e espaços menores dentro de componentes. O objetivo é evitar diferenças arbitrárias.</p>
+          <div class="code-example">
+            <span class="code-example__label">Exemplo CSS · escala de espaçamento</span>
+            <pre><code>:root {
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -82,7 +95,8 @@
   padding: var(--space-3);
   gap: var(--space-2);
 }</code></pre>
-          <p>Os valores acima são um exemplo inicial. A escala real deve ser ajustada ao conteúdo, à tipografia e à densidade da interface.</p>
+          </div>
+          <p>Os valores acima são um ponto de partida. Ajuste a escala ao conteúdo, à tipografia e à densidade da interface.</p>
         </section>
 
         <section id="tipografia" class="guide-section" aria-labelledby="tipografia-title">
@@ -102,8 +116,10 @@
           <span class="guide-section__number">06</span>
           <h2 id="responsividade-title">Projete para diferentes espaços.</h2>
           <p>Responsividade não significa simplesmente reduzir todos os elementos. Significa reorganizar a informação conforme o espaço disponível, mantendo leitura, navegação e interação.</p>
-          <p>Prefira larguras fluidas, limites máximos de leitura e grades que possam se adaptar. Defina breakpoints quando o conteúdo realmente exigir uma mudança de composição, não apenas porque um dispositivo possui uma dimensão específica.</p>
-          <pre><code>.content {
+          <p>Prefira larguras fluidas, limites máximos de leitura e grades que possam se adaptar. Defina breakpoints quando o conteúdo realmente exigir uma mudança de composição.</p>
+          <div class="code-example">
+            <span class="code-example__label">Exemplo CSS · grade responsiva</span>
+            <pre><code>.content {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;
 }
@@ -118,6 +134,7 @@
 h1 {
   font-size: clamp(2rem, 5vw, 4.5rem);
 }</code></pre>
+          </div>
           <p>Inspecione a composição em larguras pequenas, médias e grandes. Observe especialmente menus, títulos longos, tabelas, cards, imagens e controles.</p>
         </section>
 
@@ -126,7 +143,10 @@ h1 {
           <h2 id="tokens-title">Centralize decisões de estilo.</h2>
           <p>Tokens são valores nomeados que representam decisões recorrentes do design system, como cores, espaçamentos, larguras, raios e sombras. Eles evitam que cada página crie sua própria versão de um mesmo padrão.</p>
           <p>Organize o CSS por responsabilidade: fundamentos globais, componentes reutilizáveis e estilos exclusivos de cada página. Uma alteração em um token compartilhado deve ser revisada em todas as páginas que o consomem.</p>
-          <div class="guide-callout guide-callout--subtle"><strong>Regra de manutenção</strong><p>Se o mesmo valor ou padrão aparece repetidamente, avalie se ele deve se tornar um token ou componente compartilhado. Não abstraia algo que só é usado uma vez sem uma razão clara.</p></div>
+          <div class="guide-callout guide-callout--subtle">
+            <strong>Regra de manutenção</strong>
+            <p>Se o mesmo valor ou padrão aparece repetidamente, avalie se ele deve se tornar um token ou componente compartilhado. Não abstraia algo que só é usado uma vez sem uma razão clara.</p>
+          </div>
         </section>
 
         <section id="acessibilidade" class="guide-section" aria-labelledby="acessibilidade-title">
@@ -168,15 +188,15 @@ h1 {
       <aside class="guide-aside" aria-label="Neste guia">
         <span class="guide-aside__title">NESTE GUIA</span>
         <nav>
-          <a href="#principio">01 · O princípio</a>
-          <a href="#hierarquia">02 · Hierarquia visual</a>
-          <a href="#composicao">03 · Composição</a>
-          <a href="#espacamento">04 · Espaçamento</a>
-          <a href="#tipografia">05 · Tipografia</a>
-          <a href="#responsividade">06 · Responsividade</a>
-          <a href="#tokens">07 · Tokens</a>
-          <a href="#acessibilidade">08 · Acessibilidade</a>
-          <a href="#verificacao">09 · Validação</a>
+          <a href="#principio"><span>01</span> O princípio</a>
+          <a href="#hierarquia"><span>02</span> Hierarquia visual</a>
+          <a href="#composicao"><span>03</span> Composição</a>
+          <a href="#espacamento"><span>04</span> Espaçamento</a>
+          <a href="#tipografia"><span>05</span> Tipografia</a>
+          <a href="#responsividade"><span>06</span> Responsividade</a>
+          <a href="#tokens"><span>07</span> Tokens</a>
+          <a href="#acessibilidade"><span>08</span> Acessibilidade</a>
+          <a href="#verificacao"><span>09</span> Validação</a>
         </nav>
         <a class="guide-aside__back" href="../content/">← Todos os conteúdos</a>
       </aside>

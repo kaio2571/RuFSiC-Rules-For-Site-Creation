@@ -22,14 +22,38 @@ class SiteStructureTests(unittest.TestCase):
     def test_shared_and_page_styles_are_separated(self) -> None:
         self.assertTrue((ROOT / "styles/shared/tokens.css").is_file())
         self.assertTrue((ROOT / "styles/components/site-header.css").is_file())
+        self.assertTrue((ROOT / "styles/components/layout-playground.css").is_file())
         for page in ("home", "content", "layouts", "about"):
             self.assertTrue((ROOT / f"styles/pages/{page}.css").is_file())
 
     def test_shared_components_and_routes_are_modular(self) -> None:
         self.assertTrue((ROOT / "components/site-header/site-header.js").is_file())
         self.assertTrue((ROOT / "components/site-footer/site-footer.js").is_file())
+        self.assertTrue((ROOT / "components/layout-playground/layout-playground.js").is_file())
         self.assertTrue((ROOT / "modules/navigation/routes.js").is_file())
         self.assertTrue((ROOT / "scripts/entries/site.js").is_file())
+
+    def test_layout_playground_contains_only_the_three_requested_modes(self) -> None:
+        guide = (ROOT / "pages/layouts/index.html").read_text(encoding="utf-8")
+        component = (ROOT / "components/layout-playground/layout-playground.js").read_text(encoding="utf-8")
+        entry = (ROOT / "scripts/entries/site.js").read_text(encoding="utf-8")
+
+        self.assertEqual(guide.count("<layout-playground>"), 1)
+        self.assertIn("layout-playground.js", entry)
+        for mode in ("grid", "flex", "inline-flex"):
+            self.assertIn(f'data-layout-mode="{mode}"', component)
+        self.assertIn("aria-pressed", component)
+        self.assertIn("data-layout-preview", component)
+        self.assertIn("data-layout-code", component)
+        self.assertIn('display: grid;', component)
+        self.assertIn('display: flex;', component)
+        self.assertIn('display: inline-flex;', component)
+
+    def test_layout_guide_styles_are_spacious_and_import_component_styles(self) -> None:
+        css = (ROOT / "styles/pages/layouts.css").read_text(encoding="utf-8")
+        self.assertIn('@import url("../components/layout-playground.css")', css)
+        self.assertIn("grid-template-columns: minmax(0, 1fr) 224px", css)
+        self.assertIn("max-width: 920px", css)
 
     def test_navigation_contains_the_content_library(self) -> None:
         source = (ROOT / "modules/navigation/routes.js").read_text(encoding="utf-8")
