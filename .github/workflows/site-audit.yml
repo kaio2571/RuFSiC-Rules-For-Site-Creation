@@ -1,0 +1,69 @@
+name: RuFSiC — Full Site Audit
+
+on:
+  create:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-site-audit:
+    name: Audit complete site snapshot
+    if: github.event_name != 'create' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact event snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Record audited snapshot
+        run: |
+          {
+            echo "### RuFSiC full-site audit"
+            echo "- Event: `${GITHUB_EVENT_NAME}`"
+            echo "- Ref: `${GITHUB_REF}`"
+            echo "- SHA: `${GITHUB_SHA}`"
+            echo "- Actor: `${GITHUB_ACTOR}`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run whole-site static audit
+        id: site_audit
+        run: python tools/validation/check_site.py --output site-audit-report.md
+
+      - name: Run structural and validator tests
+        if: always()
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Publish audit report in job summary
+        if: always()
+        run: |
+          if [ -f site-audit-report.md ]; then
+            cat site-audit-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Static audit report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload branch audit report
+        if: always() && hashFiles('site-audit-report.md') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rufsic-site-audit-${{ github.sha }}
+          path: site-audit-report.md
+          if-no-files-found: error
+          retention-days: 30

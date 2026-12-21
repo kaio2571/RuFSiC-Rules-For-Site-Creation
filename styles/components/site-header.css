@@ -18,7 +18,7 @@
   margin-inline: auto;
 }
 .site-brand { display: inline-flex; align-items: center; gap: 12px; }
-.site-brand__mark { width: 42px; height: 42px; flex: 0 0 auto; }
+.site-brand__mark { width: 46px; height: 42px; flex: 0 0 auto; object-fit: contain; }
 .site-brand__name { display: block; font-size: 1rem; font-weight: 750; letter-spacing: .08em; }
 .site-brand__subtitle {
   display: block;
@@ -46,7 +46,7 @@
   :root { --header-height: 68px; }
   .site-header__inner { gap: 10px; }
   .site-brand { gap: 8px; }
-  .site-brand__mark { width: 36px; height: 36px; }
+  .site-brand__mark { width: 40px; height: 36px; }
   .site-brand__name { font-size: .9rem; }
   .site-brand__subtitle { font-size: .55rem; letter-spacing: .08em; }
   .site-nav { gap: 0; }

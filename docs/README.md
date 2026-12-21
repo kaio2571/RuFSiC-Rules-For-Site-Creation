@@ -1,3 +1,9 @@
 # docs/
 
-Documentação técnica e decisões do projeto. A arquitetura modular e as regras de dependência estão em `architecture/SITE_ARCHITECTURE.md`.
+Documentação técnica do RuFSiC.
+
+- `architecture/`: modelo arquitetural, camadas e dependências.
+- `specifications/`: especificações do produto agrupadas por tema e subtema.
+- `audits/`: relatórios de baseline e auditorias de snapshots.
+
+Comece por [índice de especificações](specifications/README.md) e [índice de auditorias](audits/README.md). Não classificar requisito documentado como funcionalidade implementada sem evidência de código e validação.

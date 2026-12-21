@@ -1,3 +1,20 @@
+/* Skip link: available to keyboard users before the shared navigation. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  color: var(--color-background);
+  background: var(--color-focus);
+  border-radius: var(--radius-small);
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform .15s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
