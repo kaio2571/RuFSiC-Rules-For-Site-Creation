@@ -1,3 +1,3 @@
 # data/
 
-Dados estáticos consumidos pelo site, como textos estruturados e catálogos JSON. Não armazenar credenciais, dados pessoais ou conteúdo privado. Documentar o esquema e a origem dos conjuntos de dados.
+Dados públicos e estruturados consumidos pelo site. Separar conjuntos de dados por domínio e documentar seus esquemas. Não armazenar dados privados ou credenciais.

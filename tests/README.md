@@ -1,3 +1,3 @@
 # tests/
 
-Testes automatizados e roteiros reproduzíveis de validação. Organizar por escopo (estrutura, links, acessibilidade e interface). Registrar comandos e resultados; não marcar inspeção visual como concluída sem abrir a interface.
+Testes automatizados separados por escopo. `structure/` valida a árvore, a separação das páginas e a integridade dos caminhos locais.

@@ -1,3 +1,3 @@
 # docs/
 
-Documentação técnica, decisões de arquitetura, especificações e manuais do projeto. O WORKING_PROTOCOL.md permanece na raiz para fácil consulta antes de cada alteração.
+Documentação técnica e decisões do projeto. A arquitetura modular e as regras de dependência estão em `architecture/SITE_ARCHITECTURE.md`.

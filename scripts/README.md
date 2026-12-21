@@ -1,3 +1,3 @@
 # scripts/
 
-Scripts de entrada e integração executados no navegador. A lógica reutilizável deve ser extraída para `modules/`. Não colocar ferramentas exclusivas de desenvolvimento aqui.
+Scripts de inicialização do navegador. Os pontos de entrada ficam em `entries/`; devem apenas registrar e conectar componentes/módulos. Lógica de domínio fica em `modules/` e componentes visuais em `components/`.

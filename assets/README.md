@@ -1,11 +1,11 @@
 # assets/
 
-Recursos estáticos do site, separados por tipo:
+Mídia separada por tipo e finalidade.
 
-- `images/`: logos, fotografias e imagens rasterizadas.
-- `videos/`: vídeos e animações exportadas.
-- `audio/`: trilhas, narrações e efeitos.
-- `icons/`: ícones vetoriais e símbolos de interface.
-- `fonts/`: fontes locais licenciadas.
+- `images/brand/`: identidade visual; `images/pages/<page>/`: imagens específicas de página.
+- `videos/brand/` e `videos/pages/`: vídeo institucional ou conteúdo por página.
+- `audio/music/`, `audio/sound-effects/`, `audio/voice/`: tipos de áudio.
+- `icons/ui/`: ícones pequenos de interface.
+- `fonts/local/`: fontes hospedadas localmente com licença documentada.
 
-Use nomes descritivos e evite duplicar arquivos.
+Evite mídia solta na raiz destas pastas. Prefira a subpasta com finalidade correspondente.

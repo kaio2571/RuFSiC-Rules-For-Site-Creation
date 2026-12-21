@@ -1,3 +1,3 @@
 # tools/
 
-Ferramentas de desenvolvimento, manutenção e validação: verificadores de links, otimizadores de mídia, scripts de geração e tarefas de manutenção. Não carregar diretamente essas ferramentas no site em produção.
+Ferramentas de desenvolvimento, nunca carregadas pelo site em produção. Subdividir por finalidade, como `validation/`, `media/` e `build/`.

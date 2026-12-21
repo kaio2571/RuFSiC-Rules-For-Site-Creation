@@ -1,10 +1,8 @@
 # pages/
 
-Páginas HTML independentes do site.
+Cada rota do site tem seu próprio diretório e arquivo `index.html`.
 
-- `index.html`: página inicial.
-- `saiba-mais.html`: página independente de apresentação do projeto.
-- As duas páginas devem manter header, identidade e navegação consistentes.
-- CSS compartilhado: `../styles/`.
-- Recursos de mídia: `../assets/`.
-- Não substituir páginas independentes por seções ou âncoras.
+- `home/index.html`: página inicial.
+- `about/index.html`: página independente “Saiba mais”.
+
+Cada página deve ter um README, importar `styles/main.css` e seu CSS específico em `styles/pages/`, e consumir os componentes globais registrados em `scripts/entries/site.js`. Não deixar páginas secundárias na raiz.

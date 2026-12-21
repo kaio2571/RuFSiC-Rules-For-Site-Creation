@@ -457,4 +457,46 @@ Se o assistente não conseguir consultar o documento, acessar o repositório, ex
 - Regras antigas não devem ser removidas silenciosamente; mudanças devem preservar o histórico da decisão.
 - No início de cada nova sessão neste repositório, consultar a versão atual deste arquivo.
 
+
+---
+
+## 9. RUF-014 — Arquitetura modular e organização por responsabilidade
+
+A estrutura do projeto deve ser modular na prática. Criar diretórios de categoria sem subdividir os arquivos por responsabilidade não atende a este requisito.
+
+### 9.1 Separação obrigatória
+
+- Cada página deve ficar em `pages/<page>/index.html`, com um diretório próprio.
+- Cada componente reutilizável deve ficar em `components/<component>/`, com implementação e README próprios.
+- Cada domínio lógico deve ficar em `modules/<domain>/`; regras de domínio não devem ser embutidas nas páginas.
+- Entradas do navegador devem ficar em `scripts/entries/`.
+- CSS compartilhado deve ser dividido em `styles/shared/`, CSS por componente em `styles/components/`, CSS por página em `styles/pages/` e utilitários transversais em `styles/utilities/`.
+- Recursos visuais devem ser subdivididos por tipo e finalidade, por exemplo `assets/images/brand/` e `assets/images/pages/<page>/`.
+- Ferramentas devem ser agrupadas por finalidade em `tools/<purpose>/`, sem serem carregadas pelo site em produção.
+
+### 9.2 CSS compartilhado
+
+`styles/main.css` é somente o ponto de entrada/importação. Não deve concentrar toda a implementação visual. Tokens, reset, base, tipografia, layout e estilos dos componentes precisam permanecer em arquivos separados. Cada página importa o CSS compartilhado e somente o seu próprio arquivo em `styles/pages/`.
+
+### 9.3 Componentes compartilhados
+
+Elementos repetidos, como cabeçalho, navegação e rodapé, devem ter uma implementação canônica em `components/`. Páginas devem consumir os componentes e não manter cópias independentes que possam divergir. Se um componente for implementado com JavaScript, deve ser registrado em um entry point claro e manter acessibilidade e comportamento previsível.
+
+### 9.4 Diretórios e arquivos na raiz
+
+A raiz deve conter apenas arquivos de entrada da plataforma, documentação central e configuração global justificada. Não colocar páginas secundárias, estilos, imagens, módulos ou ferramentas soltos na raiz.
+
+O `index.html` na raiz pode existir como bootstrap exigido pelo GitHub Pages. Ele não é uma segunda implementação da página inicial. A página “Saiba mais” deve existir somente em seu diretório canônico dentro de `pages/`.
+
+### 9.5 Critério de conclusão
+
+Uma estrutura só pode ser considerada modular depois que:
+1. cada página, componente, módulo, estilo e ferramenta possui localização canônica;
+2. as dependências entre as camadas estão documentadas;
+3. referências locais funcionam a partir dos diretórios reais;
+4. não há cópias de páginas ou componentes compartilhados;
+5. há validação estrutural reproduzível.
+
+Antes de adicionar arquivos, verificar se já existe uma pasta responsável por aquela finalidade. Não criar outra pasta paralela para a mesma responsabilidade.
+
 **Última atualização:** 20 de dezembro de 2026.

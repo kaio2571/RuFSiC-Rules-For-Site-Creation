@@ -1,3 +1,3 @@
 # config/
 
-Configurações públicas, padrões e exemplos de configuração. Nunca versionar tokens, senhas, chaves privadas ou arquivos locais de ambiente; manter somente exemplos sem valores sensíveis.
+Configurações públicas e exemplos, separados por finalidade quando houver mais de um domínio de configuração. Nunca versionar credenciais ou segredos.

@@ -1,3 +1,3 @@
 # modules/
 
-Módulos JavaScript reutilizáveis, preferencialmente ES modules. Cada módulo deve ter responsabilidade clara, dependências explícitas e uma API pequena.
+Lógica e dados de domínio reutilizáveis, separados por domínio em `modules/<domain>/`. Não importar componentes visuais nem CSS dentro de módulos. Documentar API, entradas e responsabilidades de cada domínio.
