@@ -44,13 +44,13 @@ CSS_URL_RE = re.compile(
     re.IGNORECASE,
 )
 JS_STATIC_IMPORT_RE = re.compile(
-    r"""\\b(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s+)?['"]([^'"]+)['"]"""
+    r"""\b(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]"""
 )
 JS_DYNAMIC_IMPORT_RE = re.compile(
-    r"""\\bimport\\(\\s*['"]([^'"]+)['"]\\s*\\)"""
+    r"""\bimport\(\s*['"]([^'"]+)['"]\s*\)"""
 )
 JS_URL_RE = re.compile(
-    r"""\\bnew\\s+URL\\(\\s*['"]([^'"]+)['"]\\s*,\\s*import\\.meta\\.url\\s*\\)"""
+    r"""\bnew\s+URL\(\s*['"]([^'"]+)['"]\s*,\s*import\.meta\.url\s*\)"""
 )
 ROUTE_HREF_RE = re.compile(r"""\bhref\s*:\s*['"]([^'"]+)['"]""")
 MEDIA_SUFFIXES = {
