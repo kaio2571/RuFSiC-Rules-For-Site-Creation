@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REQUIRED_FILES = (
     "index.html",
     "pages/home/index.html",
+    "pages/content/index.html",
+    "pages/layouts/index.html",
     "pages/about/index.html",
     "styles/main.css",
     "styles/shared/tokens.css",
@@ -27,6 +29,8 @@ REQUIRED_FILES = (
     "styles/components/site-header.css",
     "styles/components/site-footer.css",
     "styles/pages/home.css",
+    "styles/pages/content.css",
+    "styles/pages/layouts.css",
     "styles/pages/about.css",
     "styles/utilities/accessibility.css",
     "components/site-header/site-header.js",
@@ -145,9 +149,6 @@ class DocumentParser(HTMLParser):
                 url = candidate.strip().split()[0] if candidate.strip() else ""
                 if url:
                     self.references.append((tag, "srcset", url))
-
-        if tag == "title":
-            return
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
@@ -373,10 +374,11 @@ def audit_site(root: Path = ROOT) -> AuditResult:
     if routes_file.is_file():
         route_source = routes_file.read_text(encoding="utf-8")
         route_hrefs = ROUTE_HREF_RE.findall(route_source)
-        for page in (root / "pages/home/index.html", root / "pages/about/index.html"):
+        page_files = sorted((root / "pages").glob("*/index.html"))
+        for page in page_files:
             for reference in route_hrefs:
                 check_reference(page, reference, result, referenced_assets, html_parsers, root)
-    result.checks.append("JavaScript: imports relativos, módulos, assets e rotas")
+    result.checks.append("JavaScript: imports relativos, módulos, assets e rotas em todas as páginas")
 
     all_assets = sorted(
         path for path in (root / "assets").rglob("*")
