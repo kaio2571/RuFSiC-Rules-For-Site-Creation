@@ -1,27 +1,42 @@
 # Follow-up de CI — parser JavaScript
 
-## Execuções observadas
+## Histórico de execuções observadas
 
-### Run #1
+### Run #1 — primeiro snapshot com workflow
 - Run ID: `50711624373`
 - SHA: `732e6ead2d14196b9d15aae4cf7504aa881a0737`
-- Auditor estático: PASS — 18 arquivos, 25 referências, zero erros/avisos.
-- Testes: FAIL — zero testes descobertos; faltavam marcadores de pacote.
-- Resumo Bash: substituição de comando causada por backticks nas strings shell.
+- Auditor estático: **PASS** — 18 arquivos, 25 referências, zero erros e zero avisos.
+- Testes: **FAIL** — zero testes descobertos; faltavam marcadores de pacote.
+- O resumo Bash também usava backticks em strings shell e provocava command substitution.
 
-### Run #6
+### Run #6 — primeira correção
 - Run ID: `50711966342`
 - SHA: `3c61351a014e36aaa8eb817dcb645fbe3ea9c669`
-- Parser estático e teste falharam na compilação de `JS_REFERENCE_RE`: `re.PatternError: missing ), unterminated subpattern`.
-- Os testes agora eram descobertos, mas falharam ao importar o módulo do auditor pela mesma regex.
+- A descoberta passou a localizar `structure.test_site_structure`, mas auditor e importação falharam na compilação de `JS_REFERENCE_RE` (`unterminated subpattern`).
 
-## Correções posteriores
+### Run #14 — snapshot corrigido e aprovado
+- Run ID: `50712223197`
+- SHA auditado: `bf4f57c6bc119d9434fc95d1362a49264aa73e7d`
+- Evento: `push`
+- Resultado: **SUCCESS**.
+- Auditor estático: **PASS**, 18 arquivos lidos, 25 referências locais, zero erros e zero avisos.
+- Testes: **9 testes executados, 9 aprovados**.
+- Artifact: `rufsic-site-audit-bf4f57c6bc119d9434fc95d1362a49264aa73e7d`, ID `17399944568`.
 
-- `tests/__init__.py` e `tests/structure/__init__.py` adicionados para descoberta recursiva.
-- Strings de Job Summary corrigidas para não usar backticks em comandos shell.
-- Parser JS dividido em `JS_STATIC_IMPORT_RE`, `JS_DYNAMIC_IMPORT_RE` e `JS_URL_RE`, evitando grupos alternativos frágeis e cobrindo import/export estático, import dinâmico e `new URL(..., import.meta.url)`.
-- Correção implementada no commit `a35beccbd3acf0bf292e198e03a6bf4aaac93fbf`.
+## Correções que levaram ao PASS
 
-## Estado
+- Adicionados `tests/__init__.py` e `tests/structure/__init__.py` para descoberta recursiva.
+- Corrigido o resumo Bash, removendo backticks de strings shell.
+- Substituída a regex combinada por três padrões separados:
+  - `JS_STATIC_IMPORT_RE`: imports e exports estáticos;
+  - `JS_DYNAMIC_IMPORT_RE`: imports dinâmicos;
+  - `JS_URL_RE`: `new URL(..., import.meta.url)`.
+- Corrigido o escaping: uma única barra invertida de regex deve existir no arquivo Python; duplicá-la muda o significado do padrão.
 
-A correção do parser está commitada. A próxima execução de CI deve ser conferida no SHA atual; até que exista log final para esse SHA, a auditoria automatizada completa permanece `NOT_RUN`. Não classificar os runs anteriores como PASS.
+## O que o PASS prova
+
+O SHA `bf4f57c...` passou pelos checks estáticos e pelos nove testes do workflow. O relatório é válido somente para esse SHA. Um commit posterior, mesmo que altere apenas documentação, deve ser auditado novamente, conforme RUF-015.
+
+## Limites que continuam explícitos
+
+O workflow não executa browser, inspeção visual, leitor de tela, Lighthouse/Core Web Vitals ou verificação do deploy GitHub Pages. Esses testes permanecem separados e não são inferidos do resultado estático.
