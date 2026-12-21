@@ -1,4 +1,4 @@
- .page--home .hero {
+.page--home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
   align-items: center;
