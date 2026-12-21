@@ -12,7 +12,7 @@ O workflow `.github/workflows/site-audit.yml` deve executar:
 - `pull_request`: quando PR para `main` abre, reabre, sincroniza ou fica pronta para revisão.
 - `workflow_dispatch`: execução manual para auditoria pontual.
 
-O evento `create` só poderá ser usado após o workflow estar presente na branch padrão `main`. Portanto, esta branch inicial é auditada manualmente e a automação passa a cobrir novas branches após o merge da configuração.
+Esta branch foi criada antes de o workflow existir e, portanto, seu evento `create` inicial não pode ser reexecutado retroativamente. O primeiro push que já continha o workflow disparou a auditoria desta branch. Depois que a configuração for integrada à `main`, novas branches passam a ser cobertas pelo evento `create`; atualizações continuam cobertas pelo evento `push`. O checkout usa o SHA do evento, de acordo com a semântica documentada pelo GitHub.
 
 ## 3. Snapshot e checkout
 
@@ -62,3 +62,7 @@ Falhas obrigatórias devem resultar em exit code diferente de zero. Avisos perma
 ## 8. Retenção
 
 Cada execução conserva um artifact `site-audit-report.md` associado ao workflow run e SHA. Não commitar automaticamente relatórios gerados no branch, evitando ruído e commits recursivos.
+
+## 9. Referência do provedor
+
+A semântica oficial dos eventos `create`, `push` e `pull_request`, incluindo os valores de `GITHUB_SHA` e `GITHUB_REF`, está em [GitHub Actions — Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). A documentação do provedor deve prevalecer caso os eventos ou seus payloads evoluam.

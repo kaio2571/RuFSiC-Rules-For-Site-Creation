@@ -514,7 +514,7 @@ O workflow `.github/workflows/site-audit.yml` deve executar em:
 - abertura, reabertura, sincronização e preparação para revisão de PR para `main`;
 - execução manual (`workflow_dispatch`).
 
-O evento de criação só será processado automaticamente depois que o workflow estiver integrado à branch padrão. A branch que introduz inicialmente esta automação deve ser auditada manualmente e também em seus pushes/PRs quando o workflow estiver disponível no snapshot padrão.
+Esta branch foi criada antes de o workflow existir; por isso, o evento de criação original não pode ser reexecutado retroativamente. O primeiro push com o workflow no snapshot foi o gatilho inicial de auditoria desta branch. Depois da integração desta configuração à `main`, novas criações de branch passam a ser avaliadas pelo evento `create`; cada push continua sendo coberto por `push`.
 
 ### 10.2 Escopo integral
 
