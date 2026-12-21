@@ -43,10 +43,14 @@ CSS_URL_RE = re.compile(
     r"""url\(\s*(['"]?)(.*?)\1\s*\)""",
     re.IGNORECASE,
 )
-JS_REFERENCE_RE = re.compile(
-    r"""(?:\b(?:import|export)\s*(?:[^'"]*?\s+from\s*)?['"]([^'"]+)['"]"""
-    r"""|\bimport\(\s*['"]([^'"]+)['"]\s*\)"""
-    r"""|\bnew\s+URL\(\s*['"]([^'"]+)['"]\s*,\s*import\.meta\.url\s*\)"""
+JS_STATIC_IMPORT_RE = re.compile(
+    r"""\\b(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s+)?['"]([^'"]+)['"]"""
+)
+JS_DYNAMIC_IMPORT_RE = re.compile(
+    r"""\\bimport\\(\\s*['"]([^'"]+)['"]\\s*\\)"""
+)
+JS_URL_RE = re.compile(
+    r"""\\bnew\\s+URL\\(\\s*['"]([^'"]+)['"]\\s*,\\s*import\\.meta\\.url\\s*\\)"""
 )
 ROUTE_HREF_RE = re.compile(r"""\bhref\s*:\s*['"]([^'"]+)['"]""")
 MEDIA_SUFFIXES = {
@@ -164,8 +168,8 @@ def extract_css_references(source: str) -> set[str]:
 def extract_js_references(source: str) -> set[str]:
     """Return relative static/dynamic imports and new URL(..., import.meta.url)."""
     refs: set[str] = set()
-    for match in JS_REFERENCE_RE.finditer(source):
-        refs.update(group for group in match.groups() if group)
+    for pattern in (JS_STATIC_IMPORT_RE, JS_DYNAMIC_IMPORT_RE, JS_URL_RE):
+        refs.update(match.group(1) for match in pattern.finditer(source))
     return {
         item for item in refs
         if item.startswith(("./", "../", "/"))
