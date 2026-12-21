@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131a">
-  <meta name="description" content="RuFSiC — Rules For Site Creation. Regras e princípios para criar sites claros, consistentes e funcionais.">
-  <title>RuFSiC — Página inicial</title>
+  <meta name="description" content="RuFSiC — princípios práticos para planejar, estruturar e construir sites claros, consistentes e funcionais.">
+  <title>RuFSiC — Rules For Site Creation</title>
   <link rel="stylesheet" href="../../styles/main.css">
   <link rel="stylesheet" href="../../styles/pages/home.css">
   <script type="module" src="../../scripts/entries/site.js"></script>
@@ -15,9 +15,72 @@
   <site-header current="home"></site-header>
   <main id="main-content" class="page page--home" tabindex="-1">
     <section class="hero" aria-labelledby="home-title">
-      <span class="eyebrow">Rules For Site Creation</span>
-      <h1 id="home-title">Crie com <span>clareza.</span><br>Construa com propósito.</h1>
-      <p class="intro">Um conjunto de regras e princípios para orientar a criação de sites simples, consistentes, acessíveis e funcionais.</p>
+      <div class="hero__content">
+        <span class="eyebrow">Rules For Site Creation</span>
+        <h1 id="home-title">Sites melhores começam com <span>boas decisões.</span></h1>
+        <p class="intro">Um espaço de princípios e práticas para planejar, organizar e construir experiências digitais claras, consistentes e funcionais.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="../content/">Explorar conteúdos <span aria-hidden="true">↗</span></a>
+          <a class="button button--secondary" href="../about/">Conhecer o projeto</a>
+        </div>
+        <p class="hero__note"><span class="status-dot" aria-hidden="true"></span> Conteúdo construído por etapas, com critérios verificáveis.</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual__top"><span></span><span></span><span></span><small>ESTRUTURA DE UMA PÁGINA</small></div>
+        <div class="hero-visual__canvas">
+          <div class="visual-block visual-block--nav"></div>
+          <div class="visual-block visual-block--title"></div>
+          <div class="visual-block visual-block--text"></div>
+          <div class="visual-grid">
+            <div class="visual-block visual-block--card"></div>
+            <div class="visual-block visual-block--card"></div>
+            <div class="visual-block visual-block--card"></div>
+          </div>
+          <div class="visual-block visual-block--footer"></div>
+        </div>
+        <div class="hero-visual__caption"><span>01</span> Hierarquia · Estrutura · Consistência</div>
+      </div>
+    </section>
+
+    <section class="home-pillars" aria-labelledby="pillars-title">
+      <div class="section-heading">
+        <span class="eyebrow">Uma base bem construída</span>
+        <h2 id="pillars-title">Do planejamento à experiência final.</h2>
+        <p>Uma boa interface não depende apenas da aparência. Ela nasce de decisões coerentes em toda a construção.</p>
+      </div>
+      <div class="card-grid card-grid--three">
+        <article class="principle-card">
+          <span class="principle-card__number">01 / ESTRUTURA</span>
+          <h3>Organização com propósito</h3>
+          <p>Defina conteúdo, hierarquia e navegação antes de distribuir elementos pela tela.</p>
+        </article>
+        <article class="principle-card">
+          <span class="principle-card__number">02 / APRESENTAÇÃO</span>
+          <h3>Visual que orienta</h3>
+          <p>Use tipografia, cor, espaçamento e alinhamento para tornar cada informação compreensível.</p>
+        </article>
+        <article class="principle-card">
+          <span class="principle-card__number">03 / QUALIDADE</span>
+          <h3>Experiência verificável</h3>
+          <p>Revise acessibilidade, responsividade, desempenho e consistência em cada etapa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-featured" aria-labelledby="featured-title">
+      <div class="featured-copy">
+        <span class="eyebrow">Primeiro guia disponível</span>
+        <h2 id="featured-title">Layouts e Estilização</h2>
+        <p>Entenda como transformar conteúdo em uma interface organizada: da hierarquia visual à composição responsiva, passando por sistemas reutilizáveis de estilo.</p>
+        <a class="text-link" href="../layouts/">Acessar o primeiro guia <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-index" aria-hidden="true">
+        <span class="featured-index__label">GUIA</span>
+        <strong>01</strong>
+        <span class="featured-index__line"></span>
+        <span class="featured-index__topic">LAYOUT<br>& ESTILO</span>
+      </div>
     </section>
   </main>
   <site-footer></site-footer>

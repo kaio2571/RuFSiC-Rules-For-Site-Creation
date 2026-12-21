@@ -13,22 +13,29 @@ from tools.validation.check_site import (
 
 class SiteStructureTests(unittest.TestCase):
     def test_pages_are_separate_directories(self) -> None:
-        self.assertTrue((ROOT / "pages/home/index.html").is_file())
-        self.assertTrue((ROOT / "pages/about/index.html").is_file())
+        for page in ("home", "content", "layouts", "about"):
+            self.assertTrue((ROOT / f"pages/{page}/index.html").is_file())
+            self.assertTrue((ROOT / f"pages/{page}/README.md").is_file())
         self.assertFalse((ROOT / "saiba-mais.html").exists())
         self.assertFalse((ROOT / "pages/saiba-mais.html").exists())
 
     def test_shared_and_page_styles_are_separated(self) -> None:
         self.assertTrue((ROOT / "styles/shared/tokens.css").is_file())
         self.assertTrue((ROOT / "styles/components/site-header.css").is_file())
-        self.assertTrue((ROOT / "styles/pages/home.css").is_file())
-        self.assertTrue((ROOT / "styles/pages/about.css").is_file())
+        for page in ("home", "content", "layouts", "about"):
+            self.assertTrue((ROOT / f"styles/pages/{page}.css").is_file())
 
     def test_shared_components_and_routes_are_modular(self) -> None:
         self.assertTrue((ROOT / "components/site-header/site-header.js").is_file())
         self.assertTrue((ROOT / "components/site-footer/site-footer.js").is_file())
         self.assertTrue((ROOT / "modules/navigation/routes.js").is_file())
         self.assertTrue((ROOT / "scripts/entries/site.js").is_file())
+
+    def test_navigation_contains_the_content_library(self) -> None:
+        source = (ROOT / "modules/navigation/routes.js").read_text(encoding="utf-8")
+        self.assertIn('id: "content"', source)
+        self.assertIn('label: "Conteúdos"', source)
+        self.assertIn('id: "layouts"', source)
 
     def test_css_reference_extraction_handles_import_and_url(self) -> None:
         css = '''
@@ -75,11 +82,12 @@ class SiteStructureTests(unittest.TestCase):
         result = audit_site(ROOT)
         self.assertEqual([], [(item.code, item.message) for item in result.errors])
 
-    def test_pages_have_skip_links_and_custom_element_block_rule(self) -> None:
-        for page in ("pages/home/index.html", "pages/about/index.html"):
-            source = (ROOT / page).read_text(encoding="utf-8")
+    def test_every_page_has_skip_links_and_one_primary_heading(self) -> None:
+        for page in ("home", "content", "layouts", "about"):
+            source = (ROOT / f"pages/{page}/index.html").read_text(encoding="utf-8")
             self.assertIn('href="#main-content"', source)
             self.assertIn('id="main-content"', source)
+            self.assertEqual(source.count("<h1"), 1, page)
         base_css = (ROOT / "styles/shared/base.css").read_text(encoding="utf-8")
         self.assertIn("site-header, site-footer", base_css)
         self.assertIn("display: block", base_css)

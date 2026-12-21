@@ -2,50 +2,22 @@
 
 Site e documentação do projeto. A arquitetura é modular: páginas, componentes, módulos, estilos, mídia e ferramentas possuem responsabilidades e diretórios próprios.
 
-## Árvore principal
-
-```text
-.
-├── index.html
-├── pages/
-│   ├── home/index.html
-│   └── about/index.html
-├── assets/
-│   ├── images/{brand,pages}/
-│   ├── videos/{brand,pages}/
-│   ├── audio/{music,sound-effects,voice}/
-│   ├── icons/ui/
-│   └── fonts/local/
-├── styles/
-│   ├── main.css
-│   ├── shared/
-│   ├── components/
-│   ├── pages/
-│   └── utilities/
-├── components/{site-header,site-footer}/
-├── modules/navigation/
-├── scripts/entries/
-├── tools/{validation,media,build}/
-├── data/
-├── config/
-├── docs/
-│   ├── architecture/
-│   ├── specifications/
-│   └── audits/
-├── tests/structure/
-└── WORKING_PROTOCOL.md
-```
-
 ## Páginas
 
-- Página inicial: [pages/home/index.html](pages/home/index.html)
-- Saiba mais: [pages/about/index.html](pages/about/index.html)
+- [Página inicial](pages/home/index.html)
+- [Conteúdos](pages/content/index.html)
+- [Layouts e Estilização — primeiro guia](pages/layouts/index.html)
+- [Saiba mais](pages/about/index.html)
 
-Cada página possui seu diretório. O `index.html` da raiz é apenas a entrada do GitHub Pages e encaminha para a página inicial.
+Cada página possui um diretório próprio. O `index.html` da raiz é apenas a entrada do GitHub Pages e encaminha para a página inicial; não contém uma segunda implementação da home.
+
+## Primeiro conteúdo
+
+A biblioteca de conteúdos começa com o guia **Layouts e Estilização**. Ele apresenta princípios de hierarquia visual, composição, sistemas de espaçamento, responsividade, reutilização e validação. O guia é conteúdo editorial do RuFSiC, separado da documentação técnica que governa a construção deste repositório.
 
 ## CSS e componentes
 
-Todas as páginas carregam `styles/main.css`, que importa os tokens e camadas globais. Cada página importa também seu CSS específico. Header e footer são Web Components compartilhados; suas implementações não devem ser copiadas nas páginas.
+Todas as páginas carregam `styles/main.css`, que importa tokens e camadas globais. Cada página importa também seu CSS específico. Header e footer são Web Components compartilhados; suas implementações não devem ser copiadas nas páginas.
 
 ## Especificações e auditoria
 

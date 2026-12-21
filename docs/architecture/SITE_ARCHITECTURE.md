@@ -6,7 +6,7 @@ O RuFSiC é um site estático modular. A estrutura separa conteúdo de página, 
 
 ## Camadas
 
-1. **Páginas — `pages/<page>/index.html`**: conteúdo e composição exclusivos de cada rota.
+1. **Páginas — `pages/<page>/index.html`**: conteúdo e composição exclusivos de cada rota. Páginas atuais: `home`, `content`, `layouts` e `about`.
 2. **Componentes — `components/<component>/`**: unidades visuais reutilizáveis. Header e footer são Web Components registrados uma vez.
 3. **Módulos — `modules/<domain>/`**: regras e dados de domínio sem responsabilidade de apresentação. Rotas ficam centralizadas em `modules/navigation/routes.js`.
 4. **Entradas — `scripts/entries/`**: inicializam e conectam componentes e módulos.
@@ -31,9 +31,11 @@ O RuFSiC é um site estático modular. A estrutura separa conteúdo de página, 
 
 ## Rotas e GitHub Pages
 
-O arquivo da raiz `index.html` existe somente como bootstrap/entrada padrão do GitHub Pages e encaminha para `pages/home/`. A rota Saiba mais é `pages/about/`; não existe HTML de conteúdo na raiz para essa página.
+O arquivo da raiz `index.html` existe somente como bootstrap/entrada padrão do GitHub Pages e encaminha para `pages/home/`. Rotas entre páginas usam caminhos relativos compatíveis com a publicação em subdiretório. Mantenha as páginas públicas no mesmo nível de diretórios para preservar a resolução comum usada pelo header compartilhado.
 
-Todos os recursos usam referências relativas ou URLs derivadas de `import.meta.url`, evitando pressupor hospedagem na raiz do domínio.
+## Conteúdo
+
+A biblioteca é uma página independente em `pages/content/`. Cada guia pode ter uma página própria, como `pages/layouts/`, além de CSS específico em `styles/pages/`. A área editorial não deve ser confundida com as especificações internas do repositório.
 
 ## Como adicionar uma página
 
