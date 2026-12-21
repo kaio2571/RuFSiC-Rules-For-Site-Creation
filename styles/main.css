@@ -1,0 +1,9 @@
+/* Entry point compartilhado. Mantenha a ordem das camadas. */
+@import url("./shared/tokens.css");
+@import url("./shared/reset.css");
+@import url("./shared/base.css");
+@import url("./shared/typography.css");
+@import url("./shared/layout.css");
+@import url("./components/site-header.css");
+@import url("./components/site-footer.css");
+@import url("./utilities/accessibility.css");

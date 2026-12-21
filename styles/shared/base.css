@@ -1,0 +1,6 @@
+body {
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(70, 140, 124, .16), transparent 42rem),
+    var(--color-background);
+}
