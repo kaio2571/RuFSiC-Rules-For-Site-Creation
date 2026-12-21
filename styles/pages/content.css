@@ -28,23 +28,8 @@
 .content-feature h3 { margin: 14px 0 9px; color: var(--color-text); font-size: clamp(1.4rem, 3vw, 2rem); }
 .content-feature p { max-width: 670px; margin: 0 0 18px; color: var(--color-muted); }
 .content-feature__arrow { color: var(--color-accent); font-size: 1.7rem; align-self: start; }
-.content-roadmap { padding-top: 54px; border-top: 1px solid var(--color-border); }
-.topic-list { border-top: 1px solid var(--color-border); }
-.topic-item {
-  display: grid;
-  grid-template-columns: 55px minmax(0,1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 19px 4px;
-  border-bottom: 1px solid var(--color-border);
-}
-.topic-item > span { color: var(--color-accent); font-size: .8rem; font-weight: 750; }
-.topic-item strong { font-size: .96rem; font-weight: 600; }
-.topic-item small { color: var(--color-muted); font-size: .72rem; }
 @media (max-width: 650px) {
   .page--content { padding-block: 58px 80px; }
   .content-feature { grid-template-columns: 1fr 24px; gap: 16px; }
   .content-feature__index { display: none; }
-  .topic-item { grid-template-columns: 34px minmax(0,1fr); gap: 8px; }
-  .topic-item small { grid-column: 2; }
 }
