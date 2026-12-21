@@ -44,7 +44,7 @@ CSS_URL_RE = re.compile(
     re.IGNORECASE,
 )
 JS_REFERENCE_RE = re.compile(
-    r"""(?:\bimport\s*(?:[^'"]*?\s+from\s*)?|\bexport\s+[^'"]*?\s+from\s*)['"]([^'"]+)['"]"""
+    r"""(?:\b(?:import|export)\s*(?:[^'"]*?\s+from\s*)?['"]([^'"]+)['"]"""
     r"""|\bimport\(\s*['"]([^'"]+)['"]\s*\)"""
     r"""|\bnew\s+URL\(\s*['"]([^'"]+)['"]\s*,\s*import\.meta\.url\s*\)"""
 )
