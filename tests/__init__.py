@@ -1,0 +1,1 @@
+"""RuFSiC automated test package."""

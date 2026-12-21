@@ -4,3 +4,6 @@ body {
     radial-gradient(ellipse at 15% 0%, rgba(70, 140, 124, .16), transparent 42rem),
     var(--color-background);
 }
+
+/* These custom elements are layout wrappers for block-level site regions. */
+site-header, site-footer { display: block; }

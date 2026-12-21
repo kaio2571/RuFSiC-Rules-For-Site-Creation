@@ -2,7 +2,13 @@
 from pathlib import Path
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+from tools.validation.check_site import (
+    ROOT,
+    audit_site,
+    extract_css_references,
+    extract_js_references,
+    resolve_local_reference,
+)
 
 
 class SiteStructureTests(unittest.TestCase):
@@ -10,6 +16,7 @@ class SiteStructureTests(unittest.TestCase):
         self.assertTrue((ROOT / "pages/home/index.html").is_file())
         self.assertTrue((ROOT / "pages/about/index.html").is_file())
         self.assertFalse((ROOT / "saiba-mais.html").exists())
+        self.assertFalse((ROOT / "pages/saiba-mais.html").exists())
 
     def test_shared_and_page_styles_are_separated(self) -> None:
         self.assertTrue((ROOT / "styles/shared/tokens.css").is_file())
@@ -17,10 +24,65 @@ class SiteStructureTests(unittest.TestCase):
         self.assertTrue((ROOT / "styles/pages/home.css").is_file())
         self.assertTrue((ROOT / "styles/pages/about.css").is_file())
 
-    def test_shared_components_are_modular(self) -> None:
+    def test_shared_components_and_routes_are_modular(self) -> None:
         self.assertTrue((ROOT / "components/site-header/site-header.js").is_file())
         self.assertTrue((ROOT / "components/site-footer/site-footer.js").is_file())
         self.assertTrue((ROOT / "modules/navigation/routes.js").is_file())
+        self.assertTrue((ROOT / "scripts/entries/site.js").is_file())
+
+    def test_css_reference_extraction_handles_import_and_url(self) -> None:
+        css = '''
+        @import url("./shared/tokens.css");
+        @font-face { src: url("../assets/fonts/local/site.woff2"); }
+        .logo { background-image: url('../assets/images/brand/logo.png'); }
+        '''
+        self.assertEqual(
+            extract_css_references(css),
+            {
+                "./shared/tokens.css",
+                "../assets/fonts/local/site.woff2",
+                "../assets/images/brand/logo.png",
+            },
+        )
+
+    def test_javascript_reference_extraction_handles_imports_and_assets(self) -> None:
+        source = '''
+        import { routes } from "../../modules/navigation/routes.js";
+        export { routes } from "./routes.js";
+        const logo = new URL("../../assets/images/brand/logo.png", import.meta.url);
+        const lazy = import("../lazy/feature.js");
+        '''
+        self.assertEqual(
+            extract_js_references(source),
+            {
+                "../../modules/navigation/routes.js",
+                "./routes.js",
+                "../../assets/images/brand/logo.png",
+                "../lazy/feature.js",
+            },
+        )
+
+    def test_directory_route_resolves_to_its_index(self) -> None:
+        owner = ROOT / "pages/about/index.html"
+        resolved = resolve_local_reference(owner, "../home/")
+        self.assertEqual(resolved, ROOT / "pages/home/index.html")
+
+    def test_fragment_only_reference_resolves_to_same_document(self) -> None:
+        owner = ROOT / "pages/about/index.html"
+        self.assertEqual(resolve_local_reference(owner, "#main-content"), owner)
+
+    def test_entire_site_static_audit_has_no_errors(self) -> None:
+        result = audit_site(ROOT)
+        self.assertEqual([], [(item.code, item.message) for item in result.errors])
+
+    def test_pages_have_skip_links_and_custom_element_block_rule(self) -> None:
+        for page in ("pages/home/index.html", "pages/about/index.html"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn('href="#main-content"', source)
+            self.assertIn('id="main-content"', source)
+        base_css = (ROOT / "styles/shared/base.css").read_text(encoding="utf-8")
+        self.assertIn("site-header, site-footer", base_css)
+        self.assertIn("display: block", base_css)
 
 
 if __name__ == "__main__":

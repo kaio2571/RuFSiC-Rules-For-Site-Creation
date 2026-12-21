@@ -499,4 +499,56 @@ Uma estrutura só pode ser considerada modular depois que:
 
 Antes de adicionar arquivos, verificar se já existe uma pasta responsável por aquela finalidade. Não criar outra pasta paralela para a mesma responsabilidade.
 
-**Última atualização:** 20 de dezembro de 2026.
+
+---
+
+## 10. RUF-015 — Auditoria integral por branch e por snapshot
+
+Toda branch nova, atualização de branch e Pull Request destinada à `main` deve receber auditoria do site inteiro no snapshot exato que está sendo avaliado. A auditoria não fica restrita aos arquivos modificados no diff.
+
+### 10.1 Gatilhos
+
+O workflow `.github/workflows/site-audit.yml` deve executar em:
+- criação de branch (`create`, ignorando tags);
+- cada push em qualquer branch (`push`);
+- abertura, reabertura, sincronização e preparação para revisão de PR para `main`;
+- execução manual (`workflow_dispatch`).
+
+Esta branch foi criada antes de o workflow existir; por isso, o evento de criação original não pode ser reexecutado retroativamente. O primeiro push com o workflow no snapshot foi o gatilho inicial de auditoria desta branch. Depois da integração desta configuração à `main`, novas criações de branch passam a ser avaliadas pelo evento `create`; cada push continua sendo coberto por `push`.
+
+### 10.2 Escopo integral
+
+Cada execução deve verificar, conforme a natureza do site:
+- estrutura canônica e arquivos obrigatórios;
+- páginas, navegação, rotas, anchors e links;
+- imports de CSS e JavaScript e referências de mídia;
+- assets órfãos, budgets e caminhos fora da raiz;
+- componentes compartilhados e regras de dependência;
+- semântica HTML, idioma, títulos, landmarks, alt, IDs e links de salto;
+- consistência dos entry points, tokens e CSS;
+- testes estruturais e do próprio validador;
+- especificações e documentação afetadas.
+
+Alteração em um componente compartilhado deve ser avaliada contra todas as páginas consumidoras.
+
+### 10.3 Snapshot e rastreabilidade
+
+Toda execução registra evento, ref, branch e SHA. Resultados aprovados em outro SHA não aprovam a revisão atual. A auditoria de PR deve avaliar o snapshot candidato à integração disponibilizado pelo evento e a branch deve ser reavaliada sempre que seu HEAD mudar.
+
+### 10.4 Estados de resultado
+
+Usar `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `UNKNOWN` e `INCONCLUSIVE`. Uma checagem não executada não pode ser descrita como aprovada. Falhas estruturais obrigatórias devem produzir status de job diferente de zero.
+
+### 10.5 Limites da automação
+
+A auditoria estática não comprova inspeção visual, navegação manual, teclado em browser real, leitor de tela, contraste em todos os estados, compatibilidade entre navegadores ou deploy público. Essas verificações devem ser registradas em gate separado e nunca inferidas de um workflow estático aprovado.
+
+### 10.6 Relatórios
+
+Cada execução mantém seu relatório no Job Summary e como artifact associado ao SHA. Relatórios gerados automaticamente não devem ser commitados no branch, evitando ruído e loops de CI. Relatórios de baseline e auditorias manuais consolidadas permanecem em `docs/audits/`.
+
+### 10.7 Critério de conclusão
+
+Uma branch só pode ser descrita como auditada quando a execução para seu SHA for observada e o resultado, as falhas, os avisos e as verificações não executadas forem registrados. A mera existência do YAML do workflow não comprova que ele executou.
+
+**Regra operacional:** auditar a revisão atual do site inteiro; comparar diffs para priorizar o impacto, nunca para reduzir o escopo da auditoria.
